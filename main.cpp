@@ -25,6 +25,7 @@
 #include <chrono>
 #include <iomanip>
 #include <algorithm>
+#include <unordered_map>
 #include <vector>
 #include <fstream>
 
@@ -76,7 +77,16 @@ int main(int argc, char** argv) {
 		else if (a == "--no-banner") { suppress_banner = true; }
 	}
 
-	Database db;
+	// Multi-database context
+	struct Ctx {
+		std::unordered_map<std::string, Database> dbs;
+		std::string current_db;
+		std::string current_table; // optional UI context
+	} ctx;
+	ctx.current_db = "default";
+	ctx.current_table = "";
+	ctx.dbs.emplace(ctx.current_db, Database{});
+	auto cur_db = [&]() -> Database& { return ctx.dbs[ctx.current_db]; };
 	std::string buffer;
 	std::string line;
 	bool in_quotes = false;
@@ -184,12 +194,18 @@ int main(int argc, char** argv) {
 		os << "Meta commands:\n"
 		   << "  .help               Show this help\n"
 		   << "  .exit               Exit the program\n"
-		   << "  .tables             List tables\n"
-		   << "  .schema [tbl]       Show CREATE TABLE for all or a table\n"
-		   << "  .describe tbl       Show columns and types\n"
+		   << "  .dbs                List databases (current marked with *)\n"
+		   << "  .use <db>           Switch/create database and make it current\n"
+		   << "  .createdb <db>      Create a new empty database\n"
+		   << "  .dropdb <db>        Drop a database (cannot drop current)\n"
+		   << "  .tables             List tables in current database\n"
+		   << "  .schema [tbl]       Show CREATE TABLE for all or a table (current DB)\n"
+		   << "  .describe tbl       Show columns and types (current DB)\n"
+		   << "  .table <tbl>        Set current table context (for prompt only)\n"
 		   << "  .mode table|csv     Switch output format for SELECT\n"
-		   << "  .save <file>        Save database to file (persistence)\n"
-		   << "  .load <file>        Load database from file (replaces current)\n\n"
+		   << "  .read <sqlfile>     Execute SQL statements from a file\n"
+		   << "  .save <file>        Save current database to file (persistence)\n"
+		   << "  .load <file>        Load file into current database (replaces current)\n\n"
 		   << "SQL supported (end with ';'):\n"
 		   << "  CREATE TABLE name (col type, ...);      -- types: int, str\n"
 		   << "  INSERT INTO name (cols..) VALUES (..),(...);\n"
@@ -204,8 +220,10 @@ int main(int argc, char** argv) {
 		   << "  SELECT b,a FROM t WHERE a >= 2;\n"
 		   << "  SELECT t1.name, t2.val FROM t1 INNER JOIN t2 ON t1.id = t2.owner;\n"
 		   << "  .save mydb.txt\n"
-		   << "  .load mydb.txt\n\n"
+		   << "  .load mydb.txt\n"
+		   << "  .read examples/demo.sql\n\n"
 		   << "Tips:\n"
+		   << "  • Prompt shows current [db] and [tbl]. Use .use/.table to switch.\n"
 		   << "  • End every SQL with ';'. Use .mode to switch CSV/table output.\n"
 		   << "  • Use .schema and .describe to inspect table definitions.\n"
 		   << "  • Use .save/.load to persist and restore the in-memory DB.\n"
@@ -227,7 +245,7 @@ int main(int argc, char** argv) {
 		try {
 			auto t0 = std::chrono::steady_clock::now();
 			auto ast = parse_statement(stmt);
-			auto res = execute(db, ast);
+			auto res = execute(cur_db(), ast);
 			if (res.has_value()) {
 				if (use_csv) std::cout << to_csv(res.value());
 				else std::cout << to_ascii_table(res.value());
@@ -253,9 +271,42 @@ int main(int argc, char** argv) {
 			if (sp != std::string::npos) { arg = trim(cmd.substr(sp + 1)); cmd = cmd.substr(0, sp); }
 			if (cmd == ".help" || cmd == "\\help" || cmd == "help") { print_help(std::cout); return; }
 			if (cmd == ".exit" || cmd == ".quit") { running = false; return; }
+			if (cmd == ".dbs") {
+				if (ctx.dbs.empty()) { std::cout << "(no databases)\n"; std::cout.flush(); return; }
+				for (auto& kv : ctx.dbs) {
+					bool is_cur = (kv.first == ctx.current_db);
+					std::cout << (is_cur ? "* " : "  ") << kv.first << "\n";
+				}
+				std::cout.flush();
+				return;
+			}
+			if (cmd == ".use") {
+				if (arg.empty()) { std::cerr << "Usage: .use <db>\n"; return; }
+				if (!ctx.dbs.count(arg)) ctx.dbs.emplace(arg, Database{});
+				ctx.current_db = arg;
+				ctx.current_table.clear();
+				std::cerr << colorize(C.dim) << "[db: " << ctx.current_db << "]" << colorize(C.reset) << "\n";
+				return;
+			}
+			if (cmd == ".createdb") {
+				if (arg.empty()) { std::cerr << "Usage: .createdb <db>\n"; return; }
+				if (ctx.dbs.count(arg)) { std::cerr << "Database exists: " << arg << "\n"; return; }
+				ctx.dbs.emplace(arg, Database{});
+				std::cerr << colorize(C.dim) << "[created db: " << arg << "]" << colorize(C.reset) << "\n";
+				return;
+			}
+			if (cmd == ".dropdb") {
+				if (arg.empty()) { std::cerr << "Usage: .dropdb <db>\n"; return; }
+				if (arg == ctx.current_db) { std::cerr << "Cannot drop current database. Use .use to switch first.\n"; return; }
+				auto it = ctx.dbs.find(arg);
+				if (it == ctx.dbs.end()) { std::cerr << "No such database: " << arg << "\n"; return; }
+				ctx.dbs.erase(it);
+				std::cerr << colorize(C.dim) << "[dropped db: " << arg << "]" << colorize(C.reset) << "\n";
+				return;
+			}
 			if (cmd == ".tables") {
-				if (db.tables.empty()) { std::cout << "(no tables)\n"; std::cout.flush(); return; }
-				for (auto& kv : db.tables) { std::cout << kv.first << "\n"; }
+				if (cur_db().tables.empty()) { std::cout << "(no tables)\n"; std::cout.flush(); return; }
+				for (auto& kv : cur_db().tables) { std::cout << kv.first << "\n"; }
 				std::cout.flush();
 				return;
 			}
@@ -270,10 +321,10 @@ int main(int argc, char** argv) {
 					std::cout << ");\n";
 				};
 				if (!arg.empty()) {
-					try { emit(db.get_table(arg)); } catch (const std::exception& e) { std::cerr << e.what() << "\n"; }
+					try { emit(cur_db().get_table(arg)); } catch (const std::exception& e) { std::cerr << e.what() << "\n"; }
 				} else {
-					if (db.tables.empty()) { std::cout << "-- no tables\n"; }
-					for (auto& kv : db.tables) emit(kv.second);
+					if (cur_db().tables.empty()) { std::cout << "-- no tables\n"; }
+					for (auto& kv : cur_db().tables) emit(kv.second);
 				}
 				std::cout.flush();
 				return;
@@ -281,7 +332,7 @@ int main(int argc, char** argv) {
 			if (cmd == ".describe" || cmd == ".cols") {
 				if (arg.empty()) { std::cerr << "Usage: .describe <table>\n"; return; }
 				try {
-					const auto& tab = db.get_table(arg);
+					const auto& tab = cur_db().get_table(arg);
 					// Simple ASCII table for columns
 					size_t w1 = 4; // Name
 					size_t w2 = 4; // Type
@@ -305,21 +356,53 @@ int main(int argc, char** argv) {
 				}
 				return;
 			}
+			if (cmd == ".table") {
+				if (arg.empty()) { ctx.current_table.clear(); std::cerr << colorize(C.dim) << "[tbl cleared]" << colorize(C.reset) << "\n"; return; }
+				if (!cur_db().tables.count(arg)) { std::cerr << "No such table in current DB: " << arg << "\n"; return; }
+				ctx.current_table = arg;
+				std::cerr << colorize(C.dim) << "[tbl: " << ctx.current_table << "]" << colorize(C.reset) << "\n";
+				return;
+			}
 			if (cmd == ".mode") {
 				if (arg == "csv") { use_csv = true; std::cerr << colorize(C.dim) << "[mode: csv]" << colorize(C.reset) << "\n"; }
 				else if (arg == "table" || arg == "ascii") { use_csv = false; std::cerr << colorize(C.dim) << "[mode: table]" << colorize(C.reset) << "\n"; }
 				else { std::cerr << "Usage: .mode table|csv\n"; }
 				return;
 			}
+			if (cmd == ".read" || cmd == ".source" || cmd == ".run") {
+				if (arg.empty()) { std::cerr << "Usage: .read <sqlfile>\n"; return; }
+				std::ifstream in(arg);
+				if (!in.good()) { std::cerr << "Cannot open file: " << arg << "\n"; return; }
+				// Ensure current database exists; if not, create and inform
+				bool created_db = false;
+				if (!ctx.dbs.count(ctx.current_db)) {
+					ctx.dbs.emplace(ctx.current_db, Database{});
+					created_db = true;
+				}
+				if (created_db) {
+					std::cerr << colorize(C.dim) << "[created db: " << ctx.current_db << "]" << colorize(C.reset) << "\n";
+				}
+				std::cerr << colorize(C.dim) << "[reading into db: " << ctx.current_db << "]" << colorize(C.reset) << "\n";
+				std::ostringstream ss; ss << in.rdbuf();
+				std::string content = ss.str();
+				try {
+					auto stmts = split_statements(content);
+					for (auto& s : stmts) process_ready(s);
+					std::cerr << colorize(C.dim) << "[read " << stmts.size() << " statements into db: " << ctx.current_db << "]" << colorize(C.reset) << "\n";
+				} catch (const std::exception& e) {
+					std::cerr << e.what() << "\n";
+				}
+				return;
+			}
 			if (cmd == ".save") {
 				if (arg.empty()) { std::cerr << "Usage: .save <file>\n"; return; }
-				try { save_db(db, arg); std::cerr << colorize(C.dim) << "[saved]" << colorize(C.reset) << "\n"; }
+				try { save_db(cur_db(), arg); std::cerr << colorize(C.dim) << "[saved]" << colorize(C.reset) << "\n"; }
 				catch (const std::exception& e) { std::cerr << e.what() << "\n"; }
 				return;
 			}
 			if (cmd == ".load") {
 				if (arg.empty()) { std::cerr << "Usage: .load <file>\n"; return; }
-				try { load_db(db, arg); std::cerr << colorize(C.dim) << "[loaded]" << colorize(C.reset) << "\n"; }
+				try { load_db(cur_db(), arg); std::cerr << colorize(C.dim) << "[loaded]" << colorize(C.reset) << "\n"; }
 				catch (const std::exception& e) { std::cerr << e.what() << "\n"; }
 				return;
 			}
@@ -355,10 +438,15 @@ int main(int argc, char** argv) {
 					if (cont) {
 						prompt = std::string("\001") + C.yellow + "\002" + "...> " + "\001" + C.reset + "\002";
 					} else {
-						prompt = std::string("\001") + C.cyan + "\002" + "zydb> " + "\001" + C.reset + "\002";
+						std::string ctxs = "[" + ctx.current_db + "]" + (ctx.current_table.empty()?"":"["+ctx.current_table+"] ");
+						prompt = std::string("\001") + C.cyan + "\002" + ctxs + "zydb> " + "\001" + C.reset + "\002";
 					}
 				} else {
-					prompt = cont ? "...> " : "zydb> ";
+					if (cont) prompt = "...> ";
+					else {
+						std::string ctxs = "[" + ctx.current_db + "]" + (ctx.current_table.empty()?"":"["+ctx.current_table+"] ");
+						prompt = ctxs + "zydb> ";
+					}
 				}
 				char* ln = readline(prompt.c_str());
 				if (!ln) break; // EOF
@@ -376,7 +464,10 @@ int main(int argc, char** argv) {
 		while (running) {
 			std::string prompt;
 			if (in_quotes || !trim(buffer).empty()) prompt = (enable_color ? std::string(C.yellow) + "...> " + C.reset : std::string("...> "));
-			else prompt = (enable_color ? std::string(C.cyan) + "zydb> " + C.reset : std::string("zydb> "));
+			else {
+				std::string ctxs = "[" + ctx.current_db + "]" + (ctx.current_table.empty()?"":"["+ctx.current_table+"] ");
+				prompt = (enable_color ? std::string(C.cyan) + ctxs + "zydb> " + C.reset : ctxs + "zydb> ");
+			}
 			std::cout << prompt << std::flush;
 			if (!std::getline(std::cin, line)) break;
 			feed_line(line);

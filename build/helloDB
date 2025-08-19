@@ -1,0 +1,12 @@
+ZYDB1
+TABLE posts 3 2
+id int
+owner int
+title str
+10	1	"Hi"
+11	2	"Yo"
+TABLE users 2 2
+id int
+name str
+1	"Ann"
+2	"Bob"
