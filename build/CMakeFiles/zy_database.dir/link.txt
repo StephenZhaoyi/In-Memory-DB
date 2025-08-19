@@ -1,0 +1,1 @@
+/usr/bin/g++ -g CMakeFiles/zy_database.dir/main.cpp.o CMakeFiles/zy_database.dir/src/database.cpp.o CMakeFiles/zy_database.dir/src/parser.cpp.o CMakeFiles/zy_database.dir/src/executor.cpp.o CMakeFiles/zy_database.dir/src/formatter.cpp.o CMakeFiles/zy_database.dir/src/persist.cpp.o CMakeFiles/zy_database.dir/src/util.cpp.o -o zy_database  /usr/lib/x86_64-linux-gnu/libedit.so 

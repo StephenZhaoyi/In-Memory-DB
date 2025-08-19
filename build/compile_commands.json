@@ -1,0 +1,152 @@
+[
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/main.cpp.o -c /home/zhaos/Projects/In-Memory-DB/main.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/main.cpp",
+  "output": "CMakeFiles/zy_database.dir/main.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/database.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/database.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/parser.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/executor.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/executor.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/formatter.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/formatter.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/persist.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/persist.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++ -DUSE_EDITLINE -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zy_database.dir/src/util.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "output": "CMakeFiles/zy_database.dir/src/util.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/tests/test_basic.cpp.o -c /home/zhaos/Projects/In-Memory-DB/tests/test_basic.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/tests/test_basic.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/tests/test_basic.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/database.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/database.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/parser.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/executor.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/executor.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/formatter.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/formatter.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/persist.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/persist.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_tests.dir/src/util.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "output": "CMakeFiles/zydb_tests.dir/src/util.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/tests/gtest_basic.cpp.o -c /home/zhaos/Projects/In-Memory-DB/tests/gtest_basic.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/tests/gtest_basic.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/tests/gtest_basic.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/database.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/database.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/database.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/parser.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/parser.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/executor.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/executor.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/executor.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/formatter.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/formatter.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/formatter.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/persist.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/persist.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/persist.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/src -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wextra -Wpedantic -o CMakeFiles/zydb_gtests.dir/src/util.cpp.o -c /home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "file": "/home/zhaos/Projects/In-Memory-DB/src/util.cpp",
+  "output": "CMakeFiles/zydb_gtests.dir/src/util.cpp.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-build/googlemock",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/include -I/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o CMakeFiles/gmock.dir/src/gmock-all.cc.o -c /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/src/gmock-all.cc",
+  "file": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/src/gmock-all.cc",
+  "output": "_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-build/googlemock",
+  "command": "/usr/bin/g++  -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o CMakeFiles/gmock_main.dir/src/gmock_main.cc.o -c /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/src/gmock_main.cc",
+  "file": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googlemock/src/gmock_main.cc",
+  "output": "_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-build/googletest",
+  "command": "/usr/bin/g++  -I/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -I/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o CMakeFiles/gtest.dir/src/gtest-all.cc.o -c /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "file": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/src/gtest-all.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o"
+},
+{
+  "directory": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-build/googletest",
+  "command": "/usr/bin/g++  -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/include -isystem /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest -g -std=c++20 -Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -o CMakeFiles/gtest_main.dir/src/gtest_main.cc.o -c /home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "file": "/home/zhaos/Projects/In-Memory-DB/build/_deps/googletest-src/googletest/src/gtest_main.cc",
+  "output": "_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o"
+}
+]
